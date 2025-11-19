@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h1">Cursos</h1>
+<div class="card">
+  <div class="grid">
+  {% for c in items %}
+    <div class="ach">
+      <div style="flex:1">
+        <div style="font-weight:700">{{ c.title }}</div>
+        <div style="color:var(--muted)">{{ c.status }}</div>
+      </div>
+      <a class="btn secondary" href="#">Abrir</a>
+    </div>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

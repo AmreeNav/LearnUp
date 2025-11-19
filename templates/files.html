@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h1">Archivos</h1>
+<div class="card">
+  <table style="width:100%;border-collapse:separate;border-spacing:0 10px">
+    <thead style="color:var(--muted)">
+      <tr><th align="left">Nombre</th><th align="left">Tipo</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for f in files %}
+      <tr>
+        <td>{{ f.name }}</td>
+        <td style="color:var(--muted)">{{ f.type }}</td>
+        <td align="right"><a class="btn secondary" href="{{ f.href }}">Abrir</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

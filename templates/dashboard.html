@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h1">Dashboard</h1>
+
+<div class="kpis">
+  {% for s in stats %}
+  <div class="kpi">
+    <div class="kpi-value">{{ s.value }}</div>
+    <div class="kpi-label">{{ s.label }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row">
+  <div class="col">
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:12px">Progreso de cursos</div>
+      <div class="vstack">
+        {% for c in courses %}
+        <div>
+          <div style="font-weight:600">{{ c.title }}</div>
+          <div class="progress"><div class="progress-bar" style="width:{{ c.progress }}%"></div></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:12px">Actividad reciente</div>
+      <ul class="list">
+        {% for a in activity %}
+        <li><span>{{ a.what }}</span><time>{{ a.when }}</time></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:12px">Próximas entregas</div>
+      <ul class="list">
+        {% for d in deadlines %}
+        <li><span>{{ d.title }}</span><time>{{ d.due }}</time></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

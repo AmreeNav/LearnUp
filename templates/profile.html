@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+{% if p['cover'] %}<div class="cover" style="background-image:url('{{ p['cover'] }}')"></div>{% else %}<div class="cover is-empty"></div>{% endif %}
+<h1 class="h1">Perfil</h1>
+
+<div class="card">
+  <div class="row">
+    <div class="col" style="display:flex;gap:16px;align-items:center">
+      <img class="avatar xl" src="{{ url_for('avatar', user_id=p['id']) }}?v={{ ts }}" alt="">
+      <div>
+        <div style="font-size:24px;font-weight:800">{{ p['name'] }}</div>
+        <div style="color:var(--muted)">{{ p['role'] }}</div>
+      </div>
+    </div>
+    <div class="col" style="display:flex;justify-content:flex-end;align-items:center">
+      <a class="btn secondary" href="{{ url_for('profile_edit') }}">Editar</a>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div style="font-weight:800;margin-bottom:8px">Descripción</div>
+  <div style="white-space:pre-wrap;color:var(--muted)">{{ p['bio'] or 'Sin descripción.' }}</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="logros">Logros</div>
+  <div class="tab" data-tab="companeros">Compañeros</div>
+</div>
+
+</div>
+
+<section class="card" data-panel="logros">
+  {% if owned %}
+    <div class="grid">
+      {% for a in owned %}
+      <div class="ach">
+        <img src="{{ url_for('assets_file', filename=a['icon']) }}?v={{ ts }}" alt="">
+        <div>
+          <div style="font-weight:700">{{ a['title'] }}</div>
+          <div style="color:var(--muted)">{{ a['description'] }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="color:var(--muted)">Sin logros aún.</div>
+  {% endif %}
+</section>
+
+<section class="card hidden" data-panel="companeros">
+  {% for peer in peers %}
+    <a class="ach" href="{{ url_for('peer_public', username=peer['username']) }}" style="text-decoration:none">
+      <img class="avatar" style="width:44px;height:44px" src="{{ url_for('avatar', user_id=peer['id']) }}?v={{ ts }}" alt="">
+      <div style="flex:1">
+        <div style="font-weight:700">{{ peer['name'] }}</div>
+        <div style="color:var(--muted)">{{ peer['role'] }}</div>
+      </div>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

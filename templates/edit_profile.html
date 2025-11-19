@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h1">Editar perfil</h1>
+<form class="card" method="post" enctype="multipart/form-data">
+  <div class="row">
+    <div class="col">
+      <label>Nombre</label>
+      <input name="name" value="{{ p['name'] }}" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bg-soft);color:var(--text)">
+    </div>
+    <div class="col">
+      <label>Rol</label>
+      <input name="role" value="{{ p['role'] }}" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bg-soft);color:var(--text)">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <label>Bio</label>
+      <textarea name="bio" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bg-soft);color:var(--text)">{{ p['bio'] }}</textarea>
+    </div>
+  </div>
+  <div class="row" style="align-items:center">
+    <div class="col" style="display:flex;gap:12px;align-items:center">
+      <img class="avatar xl" src="{{ url_for('avatar', user_id=p['id']) }}?v={{ ts }}" alt="">
+      <div>
+        <div style="margin-bottom:6px">Avatar (se guarda en DB)</div>
+        <input type="file" name="avatar" accept="image/*">
+      </div>
+    </div>
+    <div class="col" style="display:flex;justify-content:flex-end;gap:10px">
+      <a class="btn secondary" href="{{ url_for('profile') }}">Volver</a>
+      <button class="btn" type="submit">Guardar</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
